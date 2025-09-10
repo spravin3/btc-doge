@@ -1,0 +1,31 @@
+# Ignore Python cache and environment files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+.env
+.env.*
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
+# Ignore data and secret files
+*.csv
+*.xlsx
+*.h5
+*.sqlite
+*.db
+# Ignore images and outputs
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+# Ignore VSCode settings
+.vscode/
+# Ignore OS files
+.DS_Store
+# Ignore secret config
+secrets.json
+# Ignore environment variable files
+.env
+.env.*
