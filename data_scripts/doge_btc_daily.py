@@ -1,4 +1,4 @@
-#Yfinance epic worked
+#Yfinance worked
 
 import yfinance as yf
 import pandas as pd
@@ -13,7 +13,7 @@ def fetch_yf_data(ticker, start, end, filename):
 
 def main():
     start_date = "2019-01-01"
-    end_date = "2025-09-01"
+    end_date = "2025-08-31"
     fetch_yf_data("DOGE-USD", start_date, end_date, "doge_yf.csv")
     fetch_yf_data("BTC-USD", start_date, end_date, "btc_yf.csv")
 
