@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 # 🔑 FRED API KEY is now loaded from environment variable or .env file
 # ============================================================================
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(__file__)), '.env'))
-FRED_API_KEY = os.getenv('FRED_API_KEY', 'YOUR_API_KEY_HERE')
+FRED_API_KEY = os.getenv('FRED_API_KEY', 'f36dfadb3af0881b26d36a671b733437')
 # ============================================================================
 
 class MinimalLiquidityAnalyzer:
@@ -136,6 +136,14 @@ class MinimalLiquidityAnalyzer:
         self.liquidity_data['Liquidity_Return'] = self.liquidity_data['Global_Liquidity_Index'].pct_change()
         # Resample to monthly (end of month)
         self.liquidity_data = self.liquidity_data.resample('M').last()
+        # --- Patch: Forward-fill last value up to end_date month if needed ---
+        last_month = self.liquidity_data.index[-1]
+        target_month = pd.to_datetime(self.end_date).replace(day=1)
+        if last_month < target_month:
+            # Create new monthly index up to end_date month
+            new_index = pd.date_range(self.liquidity_data.index[0], target_month, freq='M')
+            self.liquidity_data = self.liquidity_data.reindex(new_index)
+            self.liquidity_data = self.liquidity_data.ffill()
     def create_dashboard(self):
         """Create dashboard: (1) BTC & liquidity, (2) DOGE & liquidity, (3) simple correlation box at bottom. Save as m2.png."""
         if self.merged_data is None:
@@ -219,6 +227,13 @@ class MinimalLiquidityAnalyzer:
         if crypto_data:
             df = pd.DataFrame(crypto_data)
             df = df.resample('M').last()
+            # --- Patch: Forward-fill last value up to end_date month if needed ---
+            last_month = df.index[-1]
+            target_month = pd.to_datetime(self.end_date).replace(day=1)
+            if last_month < target_month:
+                new_index = pd.date_range(df.index[0], target_month, freq='M')
+                df = df.reindex(new_index)
+                df = df.ffill()
             self.crypto_data = df
             print(f"\n✅ Loaded BTC & DOGE monthly data from CSV")
         else:
