@@ -2,9 +2,9 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load data
-btc = pd.read_csv('btc_yf.csv', parse_dates=['Date'])
-doge = pd.read_csv('doge_yf.csv', parse_dates=['Date'])
+# Load data from datasets folder
+btc = pd.read_csv('datasets/btc_yf.csv', parse_dates=['Date'])
+doge = pd.read_csv('datasets/doge_yf.csv', parse_dates=['Date'])
 
 # Ensure both have 'Date' and 'Close' columns
 btc = btc[['Date', 'Close']].rename(columns={'Close': 'BTC_Close'})
