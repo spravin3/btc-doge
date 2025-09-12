@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import pearsonr
 
-def quick_analysis(doge_file='doge_yf.csv', btc_file='btc_yf.csv'):
+def quick_analysis(doge_file='datasets/doge_yf.csv', btc_file='datasets/btc_yf.csv'):
     """Quick 5-minute analysis of DOGE-BTC relationship"""
     
     print("🚀 Quick DOGE-BTC Analysis")
